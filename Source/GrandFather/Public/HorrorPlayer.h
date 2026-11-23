@@ -23,6 +23,8 @@ public:
 	// Sets default values for this character's properties
 	AHorrorPlayer();
 
+	bool RechargeEquippedFlashlight(float Amount);
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

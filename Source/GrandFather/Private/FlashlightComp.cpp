@@ -20,6 +20,8 @@ void UFlashlightComp::BeginPlay()
 {
 	Super::BeginPlay();
 
+	CurrentBattery = MaxBattery;
+
 	if (!SpotLight && GetOwner())
 	{
 		SpotLight = GetOwner()->FindComponentByClass<USpotLightComponent>();
@@ -90,6 +92,16 @@ void UFlashlightComp::DrainBattery(float DeltaTime)
 			GEngine->AddOnScreenDebugMessage(-1, 4.0f, FColor::Red, TEXT("Battery is Empty"));
 		}
 
+	}
+}
+
+void UFlashlightComp::RechargeBattery(float BatteryAmount)
+{
+	CurrentBattery = FMath::Clamp(CurrentBattery + BatteryAmount, 0.0f, MaxBattery);
+
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Cyan, FString::Printf(TEXT("Battery Recharged: %.1f%%"), CurrentBattery));
 	}
 }
 

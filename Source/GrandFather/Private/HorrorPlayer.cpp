@@ -197,3 +197,12 @@ void AHorrorPlayer::OnFlashlightButtonPressed()
 	}
 }
 
+bool AHorrorPlayer::RechargeEquippedFlashlight(float Amount)
+{
+	if (EquippedFlashlight && EquippedFlashlight->GetFlashlightComp())
+	{
+		EquippedFlashlight->GetFlashlightComp()->RechargeBattery(Amount);
+	}
+	return false;
+}
+

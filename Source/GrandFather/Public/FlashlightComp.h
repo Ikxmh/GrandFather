@@ -23,19 +23,29 @@ public:
 
 	void ToggleFlashLight();
 
+	UFUNCTION(BlueprintCallable, Category = "Flashlight")
+	void RechargeBattery(float BatteryAmount);
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
 	void DrainBattery(float DeltaTime);
 
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Flashlight")
-	float CurrentBattery = 100.0f;
+	float MaxBattery = 100.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Flashlight")
+	float CurrentBattery = MaxBattery;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Flashlight")
 	float DrainRate = 5.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Flashlight")
 	float DrainRateModifier = 1.0f;
+
+
+	
 
 	UPROPERTY()
 	USpotLightComponent* SpotLight = nullptr;
