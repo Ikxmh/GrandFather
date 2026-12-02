@@ -46,6 +46,9 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
 	TObjectPtr<UInputAction> FlashlightAction;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Input")
+	TObjectPtr<UInputAction> InteractAction;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement|Speeds")
 	float CrouchSpeed = 200.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category= "Movement|Speeds")
@@ -55,6 +58,10 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "FlashLight")
 	TSubclassOf<AFlashlightActor> FlashlightClass;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Interaction")
+	float InteractRange = 200.0f; 
+
 
 	UPROPERTY()
 	AFlashlightActor* EquippedFlashlight = nullptr;
@@ -73,6 +80,8 @@ protected:
 	void StopCrouching();
 
 	void OnFlashlightButtonPressed();
+
+	void PerformInteract();
 
 public:	
 	// Called every frame

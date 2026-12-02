@@ -6,6 +6,7 @@
 #include "EnhancedInputComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Camera/CameraComponent.h"
+#include "Interactable.h"
 #include "FlashlightActor.h"
 
 // Sets default values
@@ -116,6 +117,11 @@ void AHorrorPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 		{
 			EnhancedInputComponent->BindAction(FlashlightAction, ETriggerEvent::Started, this, &AHorrorPlayer::OnFlashlightButtonPressed);
 		}
+
+		if (InteractAction)
+		{
+			EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &AHorrorPlayer::PerformInteract);
+		}
 		
 
 	}
@@ -159,7 +165,6 @@ void AHorrorPlayer::StartSprinting()
 	{
 		GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
 	}
-
 }
 
 void AHorrorPlayer::StopSprinting()
@@ -199,10 +204,55 @@ void AHorrorPlayer::OnFlashlightButtonPressed()
 
 bool AHorrorPlayer::RechargeEquippedFlashlight(float Amount)
 {
-	if (EquippedFlashlight && EquippedFlashlight->GetFlashlightComp())
+	if (!EquippedFlashlight)
 	{
-		EquippedFlashlight->GetFlashlightComp()->RechargeBattery(Amount);
+		return false;
 	}
-	return false;
+		
+
+	UFlashlightComp* FlashlightComp = EquippedFlashlight->GetFlashlightComp();
+
+
+	if (!FlashlightComp || FlashlightComp->IsBatteryFull())
+	{
+		return false;
+	}
+		
+
+	// RECHARGE DA FLASHLIGHT 
+	FlashlightComp->RechargeBattery(Amount);
+	return true;
+}
+
+void AHorrorPlayer::PerformInteract()
+{
+	// where da playa looking at
+	FVector ViewLocation;
+	FRotator ViewRotation;
+
+	GetActorEyesViewPoint(ViewLocation, ViewRotation);
+
+	const FVector LaserEnd = ViewLocation + (ViewRotation.Vector() * InteractRange);
+
+
+	FHitResult HitResult;
+	FCollisionQueryParams QueryParams; 
+
+	QueryParams.AddIgnoredActor(this);
+
+	if (EquippedFlashlight)
+	{
+		QueryParams.AddIgnoredActor(EquippedFlashlight);
+	}
+
+	if (GetWorld()->LineTraceSingleByChannel(HitResult, ViewLocation, LaserEnd, ECC_Visibility, QueryParams))
+	{
+		AActor* HitActor = HitResult.GetActor();
+
+		if (HitActor && HitActor->Implements<UInteractable>())
+		{
+			IInteractable::Execute_Interact(HitActor, this);
+		}
+	}
 }
 

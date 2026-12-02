@@ -26,6 +26,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Flashlight")
 	void RechargeBattery(float BatteryAmount);
 
+	UFUNCTION(BlueprintPure, Category = "Flashlight")
+	bool IsBatteryFull() const { return CurrentBattery >= MaxBattery; }
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -43,6 +46,8 @@ protected:
 	float DrainRate = 5.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Flashlight")
 	float DrainRateModifier = 1.0f;
+
+
 
 
 	
