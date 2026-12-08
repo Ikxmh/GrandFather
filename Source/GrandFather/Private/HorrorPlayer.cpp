@@ -226,6 +226,8 @@ bool AHorrorPlayer::RechargeEquippedFlashlight(float Amount)
 
 void AHorrorPlayer::PerformInteract()
 {
+
+
 	// where da playa looking at
 	FVector ViewLocation;
 	FRotator ViewRotation;
@@ -248,9 +250,11 @@ void AHorrorPlayer::PerformInteract()
 	if (GetWorld()->LineTraceSingleByChannel(HitResult, ViewLocation, LaserEnd, ECC_Visibility, QueryParams))
 	{
 		AActor* HitActor = HitResult.GetActor();
+		
 
 		if (HitActor && HitActor->Implements<UInteractable>())
 		{
+
 			IInteractable::Execute_Interact(HitActor, this);
 		}
 	}
